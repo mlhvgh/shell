@@ -10,13 +10,20 @@ struct {
 void tokenize(const char * s) // c-styled string, \0-ended
 {
     int id{0};
+int quote{0};
+
     while(id < MAX_TOKENS)
     {
-        while(*s == ' ') {s++; continue;}
-        if(*s == 0) break;
+        while(*s == ' ') s++;
+        if(!(*s)) break;
+	if(*s == '\'') {quote = 1; s++;}
         const char *p = s;
-        //if(*s == '\'') quote^=static_cast<bool>(1);
-        while(*p != ' ' && *p) {p++; continue;}
+        while(*p) {
+		
+		if(*p == ' ' && !quote) break; 
+		if(*p == '\'') quote = 0;
+		p++;
+	}
 
         tokens[id++] = {s,static_cast<int>(p-s)};
 
