@@ -15,13 +15,14 @@ int quote{0};
     while(id < MAX_TOKENS)
     {
         while(*s == ' ') s++;
-        if(!(*s)) break;
+  	if(!(*s)) break;
 	if(*s == '\'') {quote = 1; s++;}
         const char *p = s;
-        while(*p) {
+        while(*p) 
+	{
 		
 		if(*p == ' ' && !quote) break; 
-		if(*p == '\'') quote = 0;
+		if(*p == '\'') {quote = 0; break;} 
 		p++;
 	}
 
